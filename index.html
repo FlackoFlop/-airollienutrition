@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>airollienutrition</title>
+    <style>
+        /* =================
+           MAIN STYLES
+        ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 50%, #2b6cb0 100%); /* Только градиент */
+            background-blend-mode: overlay; /* Сохраняем режим наложения для градиента */
+            color: #ffffff;
+            line-height: 1.6;
+            font-size: 16px;
+            min-height: 100vh;
+            font-weight: 400;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        /* =================
+           CARDS
+        ================= */
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            margin-bottom: 32px;
+            backdrop-filter: blur(40px); /* Reverted blur */
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 
+                0 24px 48px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+        }
+
+        .card h2 {
+            color: #ffffff;
+            margin-bottom: 30px;
+            font-size: 1.3em;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+        
+        
+        .card-icon {
+            width: 24px;
+            height: 24px;
+            opacity: 0.8;
+        }
+        
+        .card-icon-large {
+            width: 72px;
+            height: 72px;
+            opacity: 0.9;
+            border-radius: 8px;
+        }
+
+        .card h3 {
+            color: #b8b8b8;
+            margin-bottom: 16px;
+            font-size: 1.2em;
+            font-weight: 500;
+        }
+
+        /* =================
+           FORMS
+        ================= */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 12px;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 300;
+            font-size: 14px;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 18px 24px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 400;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(20px); /* Reverted blur */
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 
+                0 0 0 2px rgba(255, 255, 255, 0.2),
+                inset 0 2px 4px rgba(0, 0, 0, 0.1);
+            transform: translateY(-1px);
+        }
+
+        /* =================
+           BUTTONS
+        ================= */
+        .buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:focus {
+            outline: 2px solid #4ade80;
+            outline-offset: 2px;
+        }
+
+        .btn-primary {
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(20px); /* Reverted blur */
+            box-shadow: 
+                0 8px 16px rgba(0, 0, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 
+                0 12px 24px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px); /* Reverted blur */
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* =================
+           BIOMARKER TAGS
+        ================= */
+        .biomarker-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            margin-bottom: 12px;
+            background: rgba(26, 26, 26, 0.8);
+            border-radius: 8px;
+            border-left: 4px solid transparent;
+            backdrop-filter: blur(5px); /* Reverted blur */
+            border: 1px solid rgba(184, 184, 184, 0.05);
+        }
+
+        .tag {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .tag.ok {
+            background: #22c55e;
+            color: #1a1a1a;
+        }
+
+        .tag.warn {
+            background: #f59e0b;
+            color: #1a1a1a;
+        }
+
+        .tag.bad {
+            background: #ef4444;
+            color: white;
+        }
+
+        .biomarker-item.ok {
+            border-left-color: #22c55e;
+        }
+
+        .biomarker-item.warn {
+            border-left-color: #f59e0b;
+        }
+
+        .biomarker-item.bad {
+            border-left-color: #ef4444;
+        }
+
+        /* =================
+           RESULTS
+        ================= */
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .summary-item {
+            text-align: center;
+            padding: 16px;
+            background: rgba(26, 26, 26, 0.8);
+            border-radius: 8px;
+            backdrop-filter: blur(5px); /* Reverted blur */
+            border: 1px solid rgba(184, 184, 184, 0.05);
+        }
+
+        .summary-value {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #b8b8b8;
+        }
+
+        .summary-label {
+            font-size: 0.9em;
+            color: #a8a8a8;
+            margin-top: 4px;
+        }
+
+        .meal-plan {
+            margin-bottom: 20px;
+        }
+
+        .meal-item {
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            background: rgba(26, 26, 26, 0.8);
+            border-radius: 8px;
+            border-left: 4px solid #4ade80;
+            backdrop-filter: blur(5px); /* Reverted blur */
+            border: 1px solid rgba(184, 184, 184, 0.05);
+        }
+
+        .supplements {
+            margin-bottom: 20px;
+        }
+
+        .supplement-item {
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            background: rgba(26, 26, 26, 0.8);
+            border-radius: 8px;
+            border-left: 4px solid #f59e0b;
+            backdrop-filter: blur(5px); /* Reverted blur */
+            border: 1px solid rgba(184, 184, 184, 0.05);
+        }
+
+        .disclaimer {
+            background: #dc2626;
+            color: white;
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* =================
+           RESPONSIVE
+        ================= */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                padding: 10px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .buttons {
+                justify-content: center;
+            }
+            
+            .summary {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* =================
+           LOADING ANIMATION
+        ================= */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 50%, #2b6cb0 100%);
+            background-blend-mode: overlay;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .loading-screen::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('./jop.jpeg') center/cover no-repeat;
+            filter: blur(16px);
+            z-index: -1;
+            transform: scale(1.05);
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 50px;
+            border-radius: 32px;
+            backdrop-filter: blur(40px); /* Reverted blur */
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 
+                0 24px 48px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .logo-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            animation: logoPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes logoPulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 15px 40px rgba(184, 184, 184, 0.3);
+            }
+        }
+
+        .loading-text {
+            color: #ffffff; /* Explicit white color */
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4), 0 0 10px rgba(255, 255, 255, 0.2); /* Metallic shadow */
+            font-size: 1.4em;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .loading-bar {
+            width: 300px;
+            height: 4px;
+            background: #404040;
+            border-radius: 2px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .loading-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #b8b8b8, #d0d0d0, #b8b8b8);
+            border-radius: 2px;
+            animation: loadingProgress 4.2s ease-in-out;
+            transform-origin: left;
+        }
+
+        @keyframes loadingProgress {
+            0% {
+                transform: scaleX(0);
+            }
+            100% {
+                transform: scaleX(1);
+            }
+        }
+
+        .loading-dots {
+            color: #b8b8b8;
+            font-size: 1.2em;
+            margin-top: 20px;
+        }
+
+        .loading-dots::after {
+            content: '';
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+
+        @keyframes dots {
+            0%, 20% { content: ''; }
+            40% { content: '.'; }
+            60% { content: '..'; }
+            80%, 100% { content: '...'; }
+        }
+        
+        /* =================
+           3D ELEMENTS
+        ================= */
+        .sphere-decoration {
+            position: absolute;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02));
+            border-radius: 50%;
+            filter: blur(0.5px);
+            pointer-events: none;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .sphere-1 {
+            width: 80px;
+            height: 80px;
+            top: 10%;
+            right: 10%;
+            animation-delay: 0s;
+        }
+        
+        .sphere-2 {
+            width: 120px;
+            height: 120px;
+            bottom: 20%;
+            left: 5%;
+            animation-delay: 2s;
+        }
+        
+        .sphere-3 {
+            width: 60px;
+            height: 60px;
+            top: 50%;
+            right: 5%;
+            animation-delay: 4s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        .container {
+            position: relative;
+            z-index: 10;
+        }
+        
+        .blurry-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('./jop.jpeg') center/cover no-repeat fixed;
+            filter: blur(16px); /* Увеличенное размытие в 2 раза */
+            z-index: -2;
+            transform: scale(1.05); /* Чтобы скрыть края размытия */
+        }
+    </style>
+</head>
+<body>
+    <!-- Blurry Background Image -->
+    <div class="blurry-background"></div>
+
+    <!-- 3D Decorative Elements -->
+    <div class="sphere-decoration sphere-1"></div>
+    <div class="sphere-decoration sphere-2"></div>
+    <div class="sphere-decoration sphere-3"></div>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="logo-container">
+            <img src="./white.png" alt="Recall Logo" class="logo-image">
+            <div class="loading-text">AI Rollie Nutrition Doctor</div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+            <div class="loading-dots">Loading</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- =================
+             HEADER WITH LOGO
+        ================= -->
+        <div class="header" style="grid-column: 1 / -1; text-align: center; margin-bottom: 20px;">
+            <!-- Место для логотипа -->
+            <div class="logo" style="margin-bottom: 15px;">
+                <!-- Добавьте сюда свой логотип в формате Base64 или путь к файлу -->
+                <!-- <img src="data:image/png;base64,YOUR_BASE64_HERE" alt="Logo" style="height: 60px;"> -->
+                <!-- или -->
+                <!-- <img src="./logo.png" alt="Logo" style="height: 60px;"> -->
+            </div>
+            <h1 style="
+                font-size: 3.75em; /* Increased by 1.5x */
+                font-weight: 300; 
+                letter-spacing: 1px; /* Adjusted letter spacing */
+                text-align: center; 
+                margin: 50px 0 50px 0; 
+                line-height: 1.2;
+                color: #ffffff; 
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4), 0 0 10px rgba(255, 255, 255, 0.2); 
+                text-transform: uppercase;
+                display: flex; 
+                align-items: center; 
+                justify-content: center; 
+                gap: 15px; /* Adjusted gap */
+                position: relative;
+            ">
+                THE AI ROLLIE NUTRITION DOCTOR
+                <img src="./white.png" alt="Recall Logo" style="height: 60px; width: auto; border-radius: 12px; opacity: 0.9;">
+            </h1>
+        </div>
+        
+        <!-- =================
+             LEFT COLUMN: FORM
+        ================= -->
+        <div class="input-column">
+            <!-- User Profile -->
+            <div class="card">
+                <h2>
+                    <!-- Иконка пользователя (замените на свою) -->
+                    <!-- <img src="./icons/user.svg" alt="" class="card-icon"> -->
+                    User Profile
+                </h2>
+                <div class="form-group">
+                    <label for="gender">Gender</label>
+                    <select id="gender" aria-label="Select gender">
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="age">Age (years)</label>
+                        <input type="number" id="age" min="18" max="120" aria-label="Enter your age in years">
+                    </div>
+                    <div class="form-group">
+                        <label for="height">Height (cm)</label>
+                        <input type="number" id="height" min="100" max="250" aria-label="Enter your height in centimeters">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="weight">Weight (kg)</label>
+                        <input type="number" id="weight" min="30" max="300" step="0.1" aria-label="Enter your weight in kilograms">
+                    </div>
+                    <div class="form-group">
+                        <label for="activity">Activity Level</label>
+                        <select id="activity" aria-label="Select your physical activity level">
+                            <option value="1.2">Sedentary lifestyle</option>
+                            <option value="1.375">Light activity (1•3 days/week)</option>
+                            <option value="1.55">Moderate activity (3•5 days/week)</option>
+                            <option value="1.725">High activity (6•7 days/week)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Goals and Restrictions -->
+            <div class="card">
+                <h2>
+                    <!-- Иконка цели (замените на свою) -->
+                    <!-- <img src="./icons/target.svg" alt="" class="card-icon"> -->
+                    Goals and Restrictions
+                </h2>
+                <div class="form-group">
+                    <label for="goal">Goal</label>
+                    <select id="goal" aria-label="Select your goal">
+                        <option value="recomp">Body Recomposition</option>
+                        <option value="cut">Cut (Fat Loss)</option>
+                        <option value="bulk">Bulk (Mass Gain)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="diet">Diet Type</label>
+                    <select id="diet" aria-label="Select your diet type">
+                        <option value="flex">Flexible Dieting</option>
+                        <option value="med">Mediterranean Diet</option>
+                        <option value="lowcarb">Low Carb Diet</option>
+                        <option value="veg">Vegetarian Diet</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="exclusions">Exclude Foods</label>
+                    <input type="text" id="exclusions" placeholder="e.g., dairy, nuts, gluten" aria-label="Enter foods to exclude">
+                </div>
+            </div>
+
+            <!-- Biomarkers -->
+            <div class="card">
+                <h2>
+                    <!-- Иконка анализов (замените на свою) -->
+                    <!-- <img src="./icons/medical.svg" alt="" class="card-icon"> -->
+                    Biomarkers
+                </h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="glucose">Fasting Glucose (mmol/L)</label>
+                        <input type="number" id="glucose" step="0.1" min="0" aria-label="Enter fasting glucose level">
+                    </div>
+                    <div class="form-group">
+                        <label for="hba1c">HbA1c (%)</label>
+                        <input type="number" id="hba1c" step="0.1" min="0" aria-label="Enter HbA1c level">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="vitaminD">Vitamin D (ng/mL)</label>
+                        <input type="number" id="vitaminD" step="0.1" min="0" aria-label="Enter vitamin D level">
+                    </div>
+                    <div class="form-group">
+                        <label for="ferritin">Ferritin (ng/mL)</label>
+                        <input type="number" id="ferritin" step="0.1" min="0" aria-label="Enter ferritin level">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="ldl">LDL (mg/dL)</label>
+                        <input type="number" id="ldl" step="0.1" min="0" aria-label="Enter LDL cholesterol level">
+                    </div>
+                    <div class="form-group">
+                        <label for="hdl">HDL (mg/dL)</label>
+                        <input type="number" id="hdl" step="0.1" min="0" aria-label="Enter HDL cholesterol level">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="triglycerides">Triglycerides (mg/dL)</label>
+                        <input type="number" id="triglycerides" step="0.1" min="0" aria-label="Enter triglycerides level">
+                    </div>
+                    <div class="form-group">
+                        <label for="tsh">TSH (mIU/L)</label>
+                        <input type="number" id="tsh" step="0.01" min="0" aria-label="Enter TSH level">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="card">
+                <div class="buttons">
+                    <button class="btn btn-primary" id="demoBtn" aria-label="Fill with demo data">Demo Mode</button>
+                    <button class="btn btn-primary" id="generateBtn" aria-label="Generate nutrition plan">Generate Plan</button>
+                    <button class="btn btn-secondary" id="saveBtn" aria-label="Save current data">Save</button>
+                    <button class="btn btn-secondary" id="resetBtn" aria-label="Reset all data">Reset</button>
+                    <button class="btn btn-secondary" id="exportBtn" aria-label="Export data to JSON">Export JSON</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- =================
+             RIGHT COLUMN: RESULTS
+        ================= -->
+        <div class="output-column">
+            <!-- Summary -->
+            <div class="card">
+                <h2>
+                    <!-- Иконка резюме (замените на свою) -->
+                    Summary
+                </h2>
+                <div class="summary" id="summary">
+                    <div class="summary-item">
+                        <div class="summary-value" id="bmiValue">••</div>
+                        <div class="summary-label">BMI</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-value" id="caloriesValue">••</div>
+                        <div class="summary-label">Calories/day</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-value" id="proteinValue">••</div>
+                        <div class="summary-label">Protein (g)</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-value" id="fatsValue">••</div>
+                        <div class="summary-label">Fats (g)</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-value" id="carbsValue">••</div>
+                        <div class="summary-label">Carbs (g)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Biomarker Analysis -->
+            <div class="card">
+                <h2>
+                    <!-- Иконка анализа (замените на свою) -->
+                    <!-- <img src="./icons/analysis.svg" alt="" class="card-icon"> -->
+                    Biomarker Analysis
+                </h2>
+                <div id="biomarkersAnalysis">
+                    <p style="color: #a8a8a8;">Enter biomarkers for analysis</p>
+                </div>
+            </div>
+
+            <!-- Daily Meal Plan -->
+            <div class="card">
+                <h2>
+                    <!-- Иконка питания (замените на свою) -->
+                    <!-- <img src="./icons/food.svg" alt="" class="card-icon"> -->
+                    Sample Daily Meal Plan
+                </h2>
+                <div class="meal-plan" id="mealPlan">
+                    <p style="color: #a8a8a8;">Click "Generate Plan" to get your meal plan</p>
+                </div>
+            </div>
+
+            <!-- Supplement Recommendations -->
+            <div class="card">
+                <h2>
+                    <!-- Иконка добавок (замените на свою) -->
+                    <!-- <img src="./icons/pills.svg" alt="" class="card-icon"> -->
+                    Supplement Recommendations
+                </h2>
+                <div class="supplements" id="supplements">
+                    <p style="color: #a8a8a8;">Biomarker analysis will show recommendations</p>
+                </div>
+            </div>
+
+            <!-- Дисклеймер -->
+            <div class="card">
+                <div class="disclaimer">
+                    This is not medical advice. Always consult with a healthcare provider before making dietary changes or taking supplements.
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <img src="./ready.png" alt="Ready" style="height: 480px; width: auto; border-radius: 20px; opacity: 0.85; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =================
+           CONSTANTS AND DATA
+        ================= */
+        const STORAGE_KEY = 'ai_nutrition_doctor_demo_v1';
+
+        // Predefined meal plans for different diet types
+        const MEAL_PLANS = {
+            flex: [
+                'Oatmeal with berries and nuts',
+                'Chicken breast with rice and vegetables', 
+                'Cottage cheese with fruits',
+                'Salmon with quinoa and greens'
+            ],
+            med: [
+                'Greek yogurt with olives and tomatoes',
+                'Grilled fish with bulgur',
+                'Hummus with vegetable sticks',
+                'Stewed vegetables with feta cheese'
+            ],
+            lowcarb: [
+                'Scrambled eggs with avocado and bacon',
+                'Steak with leafy salad',
+                'Nuts and cheese',
+                'Chicken with broccoli in oil'
+            ],
+            veg: [
+                'Banana and oat smoothie',
+                'Lentil soup with bread',
+                'Nuts and fruits',
+                'Tofu with vegetables and rice'
+            ]
+        };
+
+        const CALORIES_PER_MEAL = {
+            flex: [320, 450, 180, 380],
+            med: [290, 420, 160, 350],
+            lowcarb: [380, 520, 200, 450],
+            veg: [300, 400, 170, 360]
+        };
+
+        /* =================
+           CALCULATION FUNCTIONS
+        ================= */
+        function calculateBMR(gender, age, height, weight) {
+            if (gender === 'male') {
+                return 88.36 + (13.4 * weight) + (4.8 * height) - (5.7 * age);
+            } else {
+                return 447.6 + (9.2 * weight) + (3.1 * height) - (4.3 * age);
+            }
+        }
+
+        function calculateTDEE(bmr, activityLevel) {
+            return bmr * parseFloat(activityLevel);
+        }
+
+        function calculateCaloriesForGoal(tdee, goal) {
+            switch (goal) {
+                case 'cut':
+                    return tdee - 400;
+                case 'bulk':
+                    return tdee + 300;
+                case 'recomp':
+                default:
+                    return tdee;
+            }
+        }
+
+        function calculateMacros(weight, goal, totalCalories) {
+            let proteinPerKg;
+            switch (goal) {
+                case 'cut':
+                    proteinPerKg = 2.0;
+                    break;
+                case 'bulk':
+                    proteinPerKg = 1.8;
+                    break;
+                case 'recomp':
+                default:
+                    proteinPerKg = 1.6;
+                    break;
+            }
+
+            const protein = weight * proteinPerKg;
+            const fats = weight * 0.9;
+            
+            const proteinCalories = protein * 4;
+            const fatCalories = fats * 9;
+            const remainingCalories = totalCalories - proteinCalories - fatCalories;
+            const carbs = Math.max(0, remainingCalories / 4);
+
+            return {
+                protein: Math.round(protein),
+                fats: Math.round(fats),
+                carbs: Math.round(carbs)
+            };
+        }
+
+        function calculateBMI(height, weight) {
+            const heightInMeters = height / 100;
+            return weight / (heightInMeters * heightInMeters);
+        }
+
+        /* =================
+           BIOMARKER ANALYSIS
+        ================= */
+        function analyzeBiomarker(value, type) {
+            if (!value || value === '') return null;
+            
+            const val = parseFloat(value);
+            
+            switch (type) {
+                case 'glucose':
+                    if (val >= 3.9 && val <= 5.6) return { status: 'ok', message: 'Normal glucose level' };
+                    if (val > 5.6) return { status: 'warn', message: 'Elevated glucose, control carbs' };
+                    return { status: 'bad', message: 'Low glucose, see doctor' };
+                    
+                case 'hba1c':
+                    if (val < 5.7) return { status: 'ok', message: 'Excellent glucose control' };
+                    if (val <= 6.4) return { status: 'warn', message: 'Prediabetes, reduce carbs' };
+                    return { status: 'bad', message: 'High diabetes risk, see doctor' };
+                    
+                case 'vitaminD':
+                    if (val >= 30) return { status: 'ok', message: 'Sufficient vitamin D level' };
+                    if (val >= 20) return { status: 'warn', message: 'Vitamin D insufficiency' };
+                    return { status: 'bad', message: 'Vitamin D deficiency, need supplement' };
+                    
+                case 'ferritin':
+                    if (val >= 30) return { status: 'ok', message: 'Normal iron stores' };
+                    if (val >= 15) return { status: 'warn', message: 'Low ferritin' };
+                    return { status: 'bad', message: 'Iron deficiency, see doctor' };
+                    
+                case 'ldl':
+                    if (val <= 130) return { status: 'ok', message: 'Good LDL level' };
+                    if (val <= 160) return { status: 'warn', message: 'Elevated LDL' };
+                    return { status: 'bad', message: 'High LDL, heart risk' };
+                    
+                case 'hdl':
+                    if (val >= 40) return { status: 'ok', message: 'Good HDL level' };
+                    return { status: 'warn', message: 'Low HDL, more cardio needed' };
+                    
+                case 'triglycerides':
+                    if (val <= 150) return { status: 'ok', message: 'Normal triglycerides' };
+                    if (val <= 200) return { status: 'warn', message: 'Elevated triglycerides' };
+                    return { status: 'bad', message: 'High triglycerides, see doctor' };
+                    
+                case 'tsh':
+                    if (val <= 4.0) return { status: 'ok', message: 'Normal thyroid function' };
+                    return { status: 'warn', message: 'Elevated TSH, check thyroid' };
+                    
+                default:
+                    return null;
+            }
+        }
+
+        /* =================
+           SUPPLEMENT RECOMMENDATIONS
+        ================= */
+        function generateSupplementRecommendations() {
+            const supplements = [];
+            
+            const vitaminD = parseFloat(document.getElementById('vitaminD').value);
+            const ferritin = parseFloat(document.getElementById('ferritin').value);
+            const triglycerides = parseFloat(document.getElementById('triglycerides').value);
+            const hdl = parseFloat(document.getElementById('hdl').value);
+            
+            if (vitaminD && vitaminD < 30) {
+                supplements.push('Vitamin D3 1000•2000 IU daily');
+            }
+            
+            if (ferritin && ferritin < 30) {
+                supplements.push('Iron with Vitamin C for better absorption');
+            }
+            
+            if (triglycerides && triglycerides > 150) {
+                supplements.push('Omega•3 fatty acids 1•2g daily');
+            }
+            
+            if (hdl && hdl < 40) {
+                supplements.push('Niacin or increase physical activity');
+            }
+            
+            return supplements;
+        }
+
+        /* =================
+           MEAL PLAN GENERATION
+        ================= */
+        function generateMealPlan() {
+            const diet = document.getElementById('diet').value;
+            const exclusions = document.getElementById('exclusions').value.toLowerCase();
+            
+            const meals = MEAL_PLANS[diet];
+            const calories = CALORIES_PER_MEAL[diet];
+            
+            const filteredMeals = meals.map((meal, index) => {
+                let filteredMeal = meal;
+                
+                if (exclusions.includes('dairy') || exclusions.includes('milk')) {
+                    filteredMeal = filteredMeal.replace(/cottage cheese|yogurt|cheese/gi, 'nuts');
+                }
+                if (exclusions.includes('nuts')) {
+                    filteredMeal = filteredMeal.replace(/nuts/gi, 'seeds');
+                }
+                if (exclusions.includes('gluten')) {
+                    filteredMeal = filteredMeal.replace(/oatmeal|bread|bulgur/gi, 'rice');
+                }
+                
+                return `${['Breakfast', 'Lunch', 'Snack', 'Dinner'][index]}: ${filteredMeal} ~ ${calories[index]} kcal`;
+            });
+            
+            return filteredMeals;
+        }
+
+        /* =================
+           INTERFACE UPDATES
+        ================= */
+        function updateSummary() {
+            const gender = document.getElementById('gender').value;
+            const age = parseInt(document.getElementById('age').value);
+            const height = parseInt(document.getElementById('height').value);
+            const weight = parseFloat(document.getElementById('weight').value);
+            const activity = document.getElementById('activity').value;
+            const goal = document.getElementById('goal').value;
+            
+            if (!age || !height || !weight) {
+                document.getElementById('bmiValue').textContent = '••';
+                document.getElementById('caloriesValue').textContent = '••';
+                document.getElementById('proteinValue').textContent = '••';
+                document.getElementById('fatsValue').textContent = '••';
+                document.getElementById('carbsValue').textContent = '••';
+                return;
+            }
+            
+            const bmi = calculateBMI(height, weight);
+            const bmr = calculateBMR(gender, age, height, weight);
+            const tdee = calculateTDEE(bmr, activity);
+            const calories = calculateCaloriesForGoal(tdee, goal);
+            const macros = calculateMacros(weight, goal, calories);
+            
+            document.getElementById('bmiValue').textContent = bmi.toFixed(1);
+            document.getElementById('caloriesValue').textContent = Math.round(calories);
+            document.getElementById('proteinValue').textContent = macros.protein;
+            document.getElementById('fatsValue').textContent = macros.fats;
+            document.getElementById('carbsValue').textContent = macros.carbs;
+        }
+
+        function updateBiomarkersAnalysis() {
+            const biomarkers = ['glucose', 'hba1c', 'vitaminD', 'ferritin', 'ldl', 'hdl', 'triglycerides', 'tsh'];
+            const labels = ['Fasting Glucose', 'HbA1c', 'Vitamin D', 'Ferritin', 'LDL', 'HDL', 'Triglycerides', 'TSH'];
+            
+            const analysisDiv = document.getElementById('biomarkersAnalysis');
+            let hasData = false;
+            let html = '';
+            
+            biomarkers.forEach((biomarker, index) => {
+                const value = document.getElementById(biomarker).value;
+                if (value) {
+                    hasData = true;
+                    const analysis = analyzeBiomarker(value, biomarker);
+                    if (analysis) {
+                        html += `
+                            <div class="biomarker-item ${analysis.status}">
+                                <div>
+                                    <strong>${labels[index]}:</strong> ${value}
+                                    <div style="font-size: 0.9em; color: #a8a8a8; margin-top: 4px;">
+                                        ${analysis.message}
+                                    </div>
+                                </div>
+                                <span class="tag ${analysis.status}">${analysis.status === 'ok' ? 'OK' : analysis.status === 'warn' ? 'WARNING' : 'CRITICAL'}</span>
+                            </div>
+                        `;
+                    }
+                }
+            });
+            
+            if (hasData) {
+                analysisDiv.innerHTML = html;
+            } else {
+                analysisDiv.innerHTML = '<p style="color: #a8a8a8;">Enter biomarkers for analysis</p>';
+            }
+        }
+
+        function updateMealPlan() {
+            const mealPlanDiv = document.getElementById('mealPlan');
+            const meals = generateMealPlan();
+            
+            let html = '';
+            meals.forEach(meal => {
+                html += `<div class="meal-item">${meal}</div>`;
+            });
+            
+            mealPlanDiv.innerHTML = html;
+        }
+
+        function updateSupplements() {
+            const supplementsDiv = document.getElementById('supplements');
+            const supplements = generateSupplementRecommendations();
+            
+            if (supplements.length > 0) {
+                let html = '';
+                supplements.forEach(supplement => {
+                    html += `<div class="supplement-item">${supplement}</div>`;
+                });
+                supplementsDiv.innerHTML = html;
+            } else {
+                supplementsDiv.innerHTML = '<p style="color: #a8a8a8;">Recommendations will appear for biomarker deviations</p>';
+            }
+        }
+
+        /* =================
+           DATA SAVING AND LOADING
+        ================= */
+        function saveData() {
+            const data = {
+                gender: document.getElementById('gender').value,
+                age: document.getElementById('age').value,
+                height: document.getElementById('height').value,
+                weight: document.getElementById('weight').value,
+                activity: document.getElementById('activity').value,
+                goal: document.getElementById('goal').value,
+                diet: document.getElementById('diet').value,
+                exclusions: document.getElementById('exclusions').value,
+                glucose: document.getElementById('glucose').value,
+                hba1c: document.getElementById('hba1c').value,
+                vitaminD: document.getElementById('vitaminD').value,
+                ferritin: document.getElementById('ferritin').value,
+                ldl: document.getElementById('ldl').value,
+                hdl: document.getElementById('hdl').value,
+                triglycerides: document.getElementById('triglycerides').value,
+                tsh: document.getElementById('tsh').value
+            };
+            
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+            alert('Data saved!');
+        }
+
+        function loadData() {
+            const savedData = localStorage.getItem(STORAGE_KEY);
+            if (savedData) {
+                const data = JSON.parse(savedData);
+                
+                Object.keys(data).forEach(key => {
+                    const element = document.getElementById(key);
+                    if (element) {
+                        element.value = data[key];
+                    }
+                });
+                
+                updateAll();
+            }
+        }
+
+        function resetData() {
+            if (confirm('Are you sure you want to reset all data?')) {
+                localStorage.removeItem(STORAGE_KEY);
+                
+                // Clear all fields
+                const inputs = document.querySelectorAll('input');
+                inputs.forEach(input => input.value = '');
+                
+                // Reset selects to default values
+                document.getElementById('gender').value = 'male';
+                document.getElementById('activity').value = '1.2';
+                document.getElementById('goal').value = 'recomp';
+                document.getElementById('diet').value = 'flex';
+                
+                updateAll();
+            }
+        }
+
+        function exportData() {
+            const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'ai_nutrition_doctor_data.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        /* =================
+           DEMO MODE
+        ================= */
+        function loadDemoData() {
+            // Demo data that shows different status tags
+            document.getElementById('gender').value = 'male';
+            document.getElementById('age').value = '35';
+            document.getElementById('height').value = '180';
+            document.getElementById('weight').value = '85';
+            document.getElementById('activity').value = '1.55';
+            document.getElementById('goal').value = 'cut';
+            document.getElementById('diet').value = 'med';
+            document.getElementById('exclusions').value = 'молочные';
+            
+            // Biomarkers with different statuses
+            document.getElementById('glucose').value = '5.2'; // ok
+            document.getElementById('hba1c').value = '6.0'; // warn
+            document.getElementById('vitaminD').value = '18'; // bad
+            document.getElementById('ferritin').value = '25'; // warn
+            document.getElementById('ldl').value = '140'; // warn
+            document.getElementById('hdl').value = '35'; // warn
+            document.getElementById('triglycerides').value = '180'; // bad
+            document.getElementById('tsh').value = '2.5'; // ok
+            
+            updateAll();
+        }
+
+        /* =================
+           UPDATE ALL DATA
+        ================= */
+        function updateAll() {
+            updateSummary();
+            updateBiomarkersAnalysis();
+            updateMealPlan();
+            updateSupplements();
+        }
+
+        /* =================
+           TESTING
+        ================= */
+        function selfTest() {
+            // Test data
+            const testProfile = {
+                gender: 'male',
+                age: 30,
+                height: 180,
+                weight: 80,
+                activity: 1.55,
+                goal: 'recomp'
+            };
+            
+            // Calculations
+            const bmr = calculateBMR(testProfile.gender, testProfile.age, testProfile.height, testProfile.weight);
+            const tdee = calculateTDEE(bmr, testProfile.activity);
+            const calories = calculateCaloriesForGoal(tdee, testProfile.goal);
+            const macros = calculateMacros(testProfile.weight, testProfile.goal, calories);
+            const bmi = calculateBMI(testProfile.height, testProfile.weight);
+            
+            // Expected values (with tolerance)
+            const expectedBMR = 1779; // approximately
+            const expectedTDEE = expectedBMR * 1.55;
+            const expectedCalories = expectedTDEE; // recomp
+            const expectedProtein = testProfile.weight * 1.6; // recomp
+            const expectedFats = testProfile.weight * 0.9;
+            const expectedBMI = 24.7; // approximately
+            
+            // Checks with 5% tolerance
+            const tolerance = 0.05;
+            
+            const bmrCheck = Math.abs(bmr - expectedBMR) / expectedBMR < tolerance;
+            const tdeeCheck = Math.abs(tdee - expectedTDEE) / expectedTDEE < tolerance;
+            const caloriesCheck = Math.abs(calories - expectedCalories) / expectedCalories < tolerance;
+            const proteinCheck = Math.abs(macros.protein - expectedProtein) / expectedProtein < tolerance;
+            const fatsCheck = Math.abs(macros.fats - expectedFats) / expectedFats < tolerance;
+            const bmiCheck = Math.abs(bmi - expectedBMI) / expectedBMI < tolerance;
+            
+            if (bmrCheck && tdeeCheck && caloriesCheck && proteinCheck && fatsCheck && bmiCheck) {
+                console.log('✅ Self test PASSED • all calculations correct');
+                console.log(`BMR: ${bmr.toFixed(0)}, TDEE: ${tdee.toFixed(0)}, Calories: ${calories.toFixed(0)}`);
+                console.log(`Protein: ${macros.protein}g, Fats: ${macros.fats}g, Carbs: ${macros.carbs}g`);
+                console.log(`BMI: ${bmi.toFixed(1)}`);
+            } else {
+                console.error('❌ Self test FAILED • check calculations');
+                console.log('Results:', { bmr, tdee, calories, macros, bmi });
+                console.log('Expected:', { expectedBMR, expectedTDEE, expectedCalories, expectedProtein, expectedFats, expectedBMI });
+            }
+        }
+
+        /* =================
+           LOADING ANIMATION CONTROL
+        ================= */
+        function hideLoadingScreen() {
+            const loadingScreen = document.getElementById('loadingScreen');
+            loadingScreen.classList.add('hidden');
+            
+            // Remove from DOM after animation completes
+            setTimeout(() => {
+                loadingScreen.remove();
+            }, 800);
+        }
+
+        /* =================
+           INITIALIZATION
+        ================= */
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hide loading screen after 4.5 seconds (or when content is ready)
+            setTimeout(() => {
+                hideLoadingScreen();
+            }, 4500);
+            // Load saved data
+            loadData();
+            
+            // Button event handlers
+            document.getElementById('demoBtn').addEventListener('click', loadDemoData);
+            document.getElementById('generateBtn').addEventListener('click', updateAll);
+            document.getElementById('saveBtn').addEventListener('click', saveData);
+            document.getElementById('resetBtn').addEventListener('click', resetData);
+            document.getElementById('exportBtn').addEventListener('click', exportData);
+            
+            // Form change handlers
+            const formElements = document.querySelectorAll('input, select');
+            formElements.forEach(element => {
+                element.addEventListener('input', updateSummary);
+                element.addEventListener('change', updateAll);
+            });
+            
+            // Run self-testing
+            selfTest();
+            
+            // Initial interface update
+            updateAll();
+        });
+    </script>
+</body>
+</html>
